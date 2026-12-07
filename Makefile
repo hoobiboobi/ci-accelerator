@@ -55,8 +55,8 @@ SHELLCHECK_SHA256_linux_amd64  := b7af85e41cc99489dcc21d66c6d5f3685138f06d34651e
 # The official gitlab-runner chart integrations/gitlab-runner/values.yaml is
 # written for; make validate renders it with the fragment.
 # renovate: datasource=helm depName=gitlab-runner registryUrl=https://charts.gitlab.io
-RUNNER_CHART_VERSION := 0.94.1
-RUNNER_CHART_SHA256  := 2403187ea4f50199814f22019b6a3a88b271dcfe67d26bd44c6d93b47065ffad
+RUNNER_CHART_VERSION := 0.95.0
+RUNNER_CHART_SHA256  := 7407579039f4d18339e2a1d66da2f99c01c35478299e7078ba599724f933c1f8
 
 # Helm, kind and kubectl for CI runners (Linux), where nothing is installed:
 # `make ci-tools CI_HELM_VERSION=v3.22.1` puts them into .tools/bin.
