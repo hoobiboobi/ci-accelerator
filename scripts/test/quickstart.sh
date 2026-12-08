@@ -40,7 +40,7 @@ newroot() {
   st logname 'echo alice'
   st sha256sum 'cat >/dev/null; exit 0'
   st k3s.bin 'echo "k3s $*" >>$R/log/calls
-[ "$1" != --version ] || { echo "k3s version v1.36.5+k3s1 (stub)"; exit 0; }
+[ "$1" != --version ] || { echo "k3s version v1.36.6+k3s1 (stub)"; exit 0; }
 [ "$1" = kubectl ] && shift
 [ ! -e $R/k3s-down ] || { echo "The connection to the server 127.0.0.1:6443 was refused" >&2; exit 1; }
 case "$*" in

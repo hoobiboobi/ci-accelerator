@@ -158,7 +158,7 @@ To change its values later (`/var/lib/ci-accelerator/values.yaml`), apply
 them with the Helm the script installed:
 
 ```sh
-sudo KUBECONFIG=/etc/rancher/k3s/k3s.yaml /usr/local/lib/ci-accelerator/helm-v4.3.1/helm upgrade ci-accelerator \
+sudo KUBECONFIG=/etc/rancher/k3s/k3s.yaml /usr/local/lib/ci-accelerator/helm-v4.3.3/helm upgrade ci-accelerator \
   oci://ghcr.io/hoobiboobi/charts/ci-accelerator --version 1.0.0-alpha.1 \
   -n ci-accelerator -f /var/lib/ci-accelerator/values.yaml --wait --timeout 15m
 ```

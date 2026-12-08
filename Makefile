@@ -59,14 +59,14 @@ RUNNER_CHART_VERSION := 0.94.5
 RUNNER_CHART_SHA256  := c7394d329a2b5052e4d9ed09bdf431dc590fea12d9ff1255fae932d3c0eca718
 
 # Helm, kind and kubectl for CI runners (Linux), where nothing is installed:
-# `make ci-tools CI_HELM_VERSION=v3.22.1` puts them into .tools/bin.
+# `make ci-tools CI_HELM_VERSION=v3.22.2` puts them into .tools/bin.
 # Locally, the installed helm/kind/kubectl are used.
 # renovate: datasource=github-releases depName=helm/helm
-CI_HELM_VERSION ?= v4.3.1
-HELM_SHA256_v3.22.1_linux_amd64 := 896cf63684a42a723d61c980369d6e588330927deb13676ca0d85006dd6da0ea
-HELM_SHA256_v3.22.1_linux_arm64 := 4c29e286b279d170fa048ddfc3e4e83dcd069ca9c52102766ba672d7149e694d
-HELM_SHA256_v4.3.1_linux_amd64  := 0403a88ae20913d11b10a2467b50087721fea7581736da6b9d3992f5357fe54b
-HELM_SHA256_v4.3.1_linux_arm64  := 8cf8f66ecbc252ac8f7f06cca68aba88508ddfde3a6a34feb1678ad1694b4f88
+CI_HELM_VERSION ?= v4.3.3
+HELM_SHA256_v3.22.2_linux_amd64 := ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd
+HELM_SHA256_v3.22.2_linux_arm64 := 1206981b10ab2ec836a94c9b9041712baf465d58bf89841d57366d4e04c80e7d
+HELM_SHA256_v4.3.3_linux_amd64  := 6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656
+HELM_SHA256_v4.3.3_linux_arm64  := 4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637
 # renovate: datasource=github-releases depName=kubernetes-sigs/kind
 KIND_VERSION := v0.33.0
 KIND_SHA256_linux_amd64 := aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
@@ -118,11 +118,11 @@ GO_SHA256_linux_arm64 := 6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809
 # Node for the browser checks (test/ui): LTS line 24, the newest release at
 # least two weeks old; sums from nodejs.org SHASUMS256.txt.
 # renovate: datasource=node-version depName=node versioning=node
-NODE_VERSION := 24.22.1
-NODE_SHA256_linux_amd64  := 6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6
-NODE_SHA256_linux_arm64  := dbabf7a1cbf947e6059ffad2c27b80041db97dea1e553b62afdee7f13fca336e
-NODE_SHA256_darwin_arm64 := 654ba79de6155647e22321932b45f2a1ccb705976cc337c9b8e278beb085a628
-NODE_SHA256_darwin_amd64 := 65e450f90a6eaacd5000f611861c4ce65fadc87f813795dc4ed0c0e5f2fca2d4
+NODE_VERSION := 24.22.3
+NODE_SHA256_linux_amd64  := 4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb
+NODE_SHA256_linux_arm64  := 6e51a2ada00f0011cc266f65d98922b403d7ad88f809ca2aa615a5fe1ce6e86c
+NODE_SHA256_darwin_arm64 := 1d64136c8a43d648d1b3bad10797a4c995b1ca032d2bde8799de43b37f058fe5
+NODE_SHA256_darwin_amd64 := 4daeec962855c1a6e66cda398a25037319dc1bbd4a0939188b3547afbbfb6490
 
 # Renovate, for `make renovate-check` (the workflow pins the same image).
 # renovate: datasource=docker depName=ghcr.io/renovatebot/renovate
