@@ -73,7 +73,7 @@ kubectl -n ci-accelerator describe pod <daemon pod> | tail -20
 | `CrashLoopBackOff`, log `ulimit: error setting limit (Operation not permitted)` | `buildkit.openFilesLimit` (default 1048576) is above the node's `fs.nr_open` (`sysctl fs.nr_open`). Lower it to at most that value, or `0` to keep the node's limit |
 | No pods at all after a successful `helm install` | The namespace enforces `baseline`/`restricted` without a label the chart could see (some distributions default to `baseline`); see the DaemonSet's events |
 
-The daemons run BuildKit v0.34.2. To check what they run, the
+The daemons run BuildKit v0.35.1. To check what they run, the
 console's Nodes page names the BuildKit version (a column appears when the
 daemons differ), or:
 
@@ -291,7 +291,7 @@ The pipeline's timeline draws the same parts on each job's bar.
 
 ## Builds hang or fail
 
-Open BuildKit issues that still apply to v0.34.2:
+Open BuildKit issues that still apply to v0.35.1:
 
 - **Every build on one daemon hangs, but the daemon still answers its
   probes.** A registry push that got stuck can hold BuildKit's per-registry
@@ -365,7 +365,7 @@ Other causes:
 
 Fixed upstream: the daemon panic when one of several builds sharing a step
 was cancelled (moby/buildkit#7253) is fixed in BuildKit v0.34.0. If
-daemons still restart that way, check that they run v0.34.2
+daemons still restart that way, check that they run v0.35.1
 ([above](#the-daemons-do-not-start)).
 
 ## Disk, inodes and processes
@@ -391,8 +391,8 @@ says why and how to prepare the disk.
 
 Keep headroom beyond `maxUsedSpace`. Two reasons:
 - GC runs only after builds, while running builds and BuildKit's databases
-  grow outside the GC budget. One of those databases grows without bound
-  (moby/buildkit#7263, still open in v0.34.2).
+  grow outside the GC budget. Before v0.35.0 one of those databases grew
+  without bound (moby/buildkit#7263, fixed in v0.35.0).
 - On a node's root disk, `minFreeSpace` must stay above kubelet's eviction
   thresholds (10-15%); the chart's default is 30%. An evicted daemon gets
   about a second of grace and loses its running builds.

@@ -154,14 +154,13 @@ vulnerability: [SECURITY.md](../SECURITY.md).)
 - **Upstream BuildKit issues that matter here:**
   - a cancelled build can fail another build that shares its steps
     (moby/buildkit#7268);
-  - heap retained after builds (moby/buildkit#7181);
-  - metadata that grows outside the GC budget (moby/buildkit#7263).
+  - heap retained after builds (moby/buildkit#7181).
 - **Known vulnerabilities in the default third-party images.** The
-  daemons' `moby/buildkit:v0.34.2` (its CNI plugins are built with Go
-  1.25.7; brotli, curl and go-archive) and the runner's
-  `gitlab-runner:alpine-v19.5.1` have HIGH and CRITICAL findings fixed
-  upstream but in no release of theirs yet. They are listed, with the date
-  each is looked at again, in `.trivyignore-third-party.yaml`; a weekly
+  daemons' `moby/buildkit:v0.35.1` (its CNI plugins are built with Go
+  1.25.7; openssl, busybox, its runc's golang.org/x/net and go-archive)
+  has HIGH findings fixed upstream but in no BuildKit release yet. They
+  are listed, with the date each is looked at again, in
+  `.trivyignore-third-party.yaml`; a weekly
   scan (`make third-party-scan`) fails on a new one. Their exposure is not
   analysed.
 - **Cluster-scoped names join the namespace and the release.** The CA

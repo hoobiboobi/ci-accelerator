@@ -352,7 +352,7 @@ kubectl -n ci-accelerator get pods -o custom-columns=NAME:.metadata.name,READY:.
 
 Every pod ready; the controller, the web and the router pods run
 `ghcr.io/hoobiboobi/ci-accelerator:v1.0.0-alpha.1`, the daemons
-`moby/buildkit:v0.34.2@sha256:...` (the release's BuildKit). When the
+`moby/buildkit:v0.35.1@sha256:...` (the release's BuildKit). When the
 notes said the daemons roll, wait for the rollout:
 
 ```sh
