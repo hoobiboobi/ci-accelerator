@@ -107,16 +107,15 @@ RUNNER_CHART_SHA256=c7394d329a2b5052e4d9ed09bdf431dc590fea12d9ff1255fae932d3c0ec
 # UPGRADE_FROM_DIR=<dir> takes ci-accelerator-<v>.tgz and buildkit-<v>.tgz
 # from a directory instead (a packaged tree, to rehearse the next upgrade;
 # no checksums), with UPGRADE_FROM_VALUES for what it needs on kind.
-UPGRADE_FROM=${UPGRADE_FROM:-0.6.0}
-UPGRADE_FROM_SHA256=15bf09b4e88947ac8652c187de6d5b29dc2993e160829e30abff3e642515fbc9
-UPGRADE_FROM_BUILDKIT_SHA256=aca6cd5ffdb4a7caeddf46ae9884f1671302b7c073375eeef1edddcd6e729af9
+UPGRADE_FROM=${UPGRADE_FROM:-0.6.1}
+UPGRADE_FROM_SHA256=e10ac3421526b34fc1053e97ded54d38422411e16a251c9152f10f595e2b2b56
+UPGRADE_FROM_BUILDKIT_SHA256=9b03e92a609c19a5ed6d824fee00d0957f57ebae3f8b4a864399dc8ab4f8ded2
 UPGRADE_FROM_REPO=oci://ghcr.io/hoobiboobi/charts
 UPGRADE_FROM_DIR=${UPGRADE_FROM_DIR:-}
 UPGRADE_FROM_VALUES=${UPGRADE_FROM_VALUES:-$ROOT/test/e2e/box-values-old.yaml}
 # 1 when this tree changes the daemons' pod template on purpose (an upgrade
-# then restarts every daemon; say so in the upgrade notes). This tree: yes
-# (BuildKit v0.35.1 and the disk probe at v0.6.1).
-UPGRADE_ROLLOUT_EXPECTED=${UPGRADE_ROLLOUT_EXPECTED:-1}
+# then restarts every daemon; say so in the upgrade notes). This tree: no.
+UPGRADE_ROLLOUT_EXPECTED=${UPGRADE_ROLLOUT_EXPECTED:-0}
 # The stand-in GitLab API runs on this image (python stdlib only).
 # renovate: datasource=docker depName=python
 PYTHON_IMAGE=python:3.13-alpine3.22@sha256:e81548ac35b07a3bd4805f275107592ef458b1e893c0e04d45aedaa19416cca5

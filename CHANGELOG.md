@@ -9,9 +9,10 @@ workflow copies them into the GitHub release.
 
 ### Upgrade notes
 
-- The daemons restart once (BuildKit v0.35.1 and the disk probe's image,
-  now `ci-accelerator:v0.6.1`), as in 0.6.1. A pinned v0.3.3 probe digest
-  is refused with a message that names the new one.
+- From 0.6.0 the daemons restart once (BuildKit v0.35.1 and the disk
+  probe's image, now `ci-accelerator:v0.6.1`); from 0.6.1 they do not. A
+  pinned v0.3.3 probe digest is refused with a message that names the new
+  one.
 - Pipelines that include the CI component with `integrity:` need the new
   value from the release notes (its default BuildKit client image moved).
 
@@ -24,6 +25,75 @@ workflow copies them into the GitHub release.
   and 3.22.2, Node 24.22.3, k3s v1.36.6+k3s1; the third-party scan's
   grants rebuilt until 2027-01-12. An upgrade from 0.6.1 keeps BuildKit
   v0.35.1.
+
+## 0.6.1 - 2026-12-08
+
+A security release of 0.6: newer BuildKit, gitlab-runner, Go and Helm,
+and two fixes in the console. It has no new features.
+
+### Upgrade notes
+
+- The daemons restart once (BuildKit v0.35.1 and the disk probe's new
+  image). A running build ends with them: start the upgrade when no build
+  runs, as for any daemon change.
+- If you pinned the disk probe by digest
+  (`buildkit.diskProbe.image.digest`, as docs/production.md showed with
+  the v0.3.3 digest), set it to the `ci-accelerator:v0.6.1` digest from
+  the release notes, the same as `control-plane.image.digest`. The chart
+  refuses the old one and says so.
+- Pipelines that include the CI component with `integrity:` need the new
+  value from the release notes (its default BuildKit client image moved
+  to v0.35.1).
+- A runner of your own installed with `integrations/gitlab-runner`: the
+  fragment now pins gitlab-runner 19.5.5 and names chart 0.94.5, the same
+  as the box. Upgrade the runner release with that chart version.
+
+### Security
+
+- BuildKit v0.35.1 for the daemons, the CI component's client image and
+  the image build. The daemon image of v0.34.2 carried git 2.52.0
+  (CVE-2026-111760: code execution through submodule metadata during a
+  clone, which a build from a git context does; CVE-2026-105437,
+  CVE-2026-114466) and openssh 10.2_p1-r0 (CVE-2026-123158). There is no
+  v0.34.3, so this patch release takes the next minor of BuildKit; it also
+  fixes metadata kept for removed cache records (moby/buildkit#7263).
+- gitlab-runner 19.5.5 (chart 0.94.5) in the box: GitLab's security
+  release of 2026-12-02 (cache archive paths kept inside the cache
+  directory, job input expressions bounded).
+- With sign-in and more than one GitLab, a person's OAuth token of one
+  GitLab was sent to another when a page read the other's data: any
+  signed-in person opening a build of the other GitLab whose job the
+  console did not know, an admin on its pipeline, build and job log pages.
+  A token now goes only to the GitLab that issued it; the pages show the
+  other GitLab's stored data without reading its API.
+- Go 1.27.5 (net/http, encoding/json, mime), taken the day it came out
+  ([ADR-0041](docs/adr/0041-security-patch-exception.md)); containerd
+  2.3.7 (CVE-2026-95839), OpenTelemetry 1.47.0 (GO-2026-6974, which
+  govulncheck reached through the BuildKit client's tracing) and
+  golang.org/x/net 0.62.0 (CVE-2026-78661) in the ci-accelerator image;
+  a fresh distroless base.
+- The disk probe runs the `ci-accelerator:v0.6.1` image (it ran v0.3.3,
+  whose binary had the containerd and x/net findings).
+- Helm 4.3.3 in the one-node installer (`quickstart.sh`) and Helm 4.3.3
+  and 3.22.2 in CI: security releases. k3s v1.36.6+k3s1 in the one-node
+  installer.
+- What remains in the default BuildKit image (its CNI plugins built with
+  Go 1.25.7, its runc's golang.org/x/net, go-archive, Alpine openssl and
+  busybox) has no BuildKit release with the fix and is listed in
+  `.trivyignore-third-party.yaml` until 2027-01-12.
+
+### Fixed
+
+- A Slack webhook address in a step's output kept its token on the
+  console's pages: it is masked now, whatever its scheme.
+- A build whose job started more than `retention.days` before the build
+  ended lost its project at the next retention run (every hour, and at
+  each start of the controller): its job was deleted while the build
+  stayed, so its page said it was not compared and its comparisons were
+  refused. A job now stays as long as a build of it.
+
+### Changed
+
 
 ## 1.0.0-alpha.1 - 2026-11-17
 
@@ -226,7 +296,6 @@ in place from 0.6.0 and rolls back to it.
 
 ### Changed
 
-- The upgrade test starts from 0.6.0. Nothing changes for a user.
 - Hub: removing a cluster on its page takes its name typed, in a block of
   its own that says what is lost; revoking an API token, changing or
   taking away a role, and a new join token that voids an unused one are
