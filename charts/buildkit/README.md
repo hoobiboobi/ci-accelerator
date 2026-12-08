@@ -45,7 +45,7 @@ Kubernetes: `>=1.34.0-0`
 | diskProbe.image.digest | string | `""` | When set, the image is pulled by digest (tag is kept for readability; the release notes list the probe's). Under the default tag, the digest of another release is refused. |
 | diskProbe.image.pullPolicy | string | `"IfNotPresent"` |  |
 | diskProbe.image.repository | string | `"ghcr.io/hoobiboobi/ci-accelerator"` | The ci-accelerator image: mirror it together with the control plane's. |
-| diskProbe.image.tag | string | `""` | Default: v0.3.3, the release that last changed the probe program or its image; pinned, so a chart release alone does not restart every daemon. |
+| diskProbe.image.tag | string | `""` | Default: v0.6.1, the release that last changed the probe program or its image; pinned, so a chart release alone does not restart every daemon. |
 | diskProbe.logLevel | string | `""` | Its log level (debug adds a line per reading); empty: info. Set, it restarts every daemon once. |
 | diskProbe.port | int | `9180` | Its port (GET /disk, /load, /healthz); the daemons tell it to the control plane as a worker label. |
 | diskProbe.resources | object | `{"limits":{"memory":"32Mi"},"requests":{"cpu":"5m","memory":"16Mi"}}` | The probe's resources (it reads a few kernel files every 10 s and keeps an hour of readings in memory). |
