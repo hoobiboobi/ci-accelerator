@@ -123,12 +123,13 @@ buildkit:
 gitlab-runner:
   enabled: true
   # 19.4.0 lists pod events on every poll and overloaded API servers
-  # (fixed from 19.4.1); 19.5.1, the chart's default, has the fix and is
-  # built on Go 1.26.10. To pin the image by digest (the runner tiers use
-  # the same image), append it to the tag: alpine-v19.5.1@sha256:<digest>.
+  # (fixed from 19.4.1); 19.5.5, the chart's default, has the fix and the
+  # security fixes of 2026-12-02 (cache archive paths kept in the cache
+  # directory). To pin the image by digest (the runner tiers use
+  # the same image), append it to the tag: alpine-v19.5.5@sha256:<digest>.
   image:
     # renovate: datasource=docker depName=registry.gitlab.com/gitlab-org/gitlab-runner
-    tag: alpine-v19.5.1
+    tag: alpine-v19.5.5
   # -- Required: your GitLab, e.g. `https://gitlab.example.com/`
   gitlabUrl: ""
   # The runner chart's defaults, plus the RuntimeDefault seccomp profile

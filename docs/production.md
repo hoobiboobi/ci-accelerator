@@ -150,7 +150,7 @@ buildkit:
 
 The runner (and every runner tier, which uses the same image) is pinned
 by digest by appending it to the tag:
-`gitlab-runner.image.tag: alpine-v19.5.1@sha256:<digest>`.
+`gitlab-runner.image.tag: alpine-v19.5.5@sha256:<digest>`.
 
 Check: the pods run by digest.
 

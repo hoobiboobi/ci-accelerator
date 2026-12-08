@@ -51,7 +51,7 @@ tests:
           pattern: '^buildkit-[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'
       - equal:
           path: metadata.labels["app.kubernetes.io/version"]
-          value: v0.34.2
+          value: v0.35.1
       - equal:
           path: metadata.labels["ci-accelerator.io/component"]
           value: buildkit
@@ -545,7 +545,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: moby/buildkit:v0.34.2@sha256:c5f8862f52499773af85bc07695b2379ef08e8002352b0df2c4864c91d78dabe
+          value: moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
 
   - it: uses the tag alone when the digest is cleared
     template: daemonset.yaml

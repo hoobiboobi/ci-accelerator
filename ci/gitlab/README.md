@@ -243,7 +243,7 @@ builds and where it pushes; keep pipeline variables to maintainers
 | `timeout-minutes` | `60` | Stop the build after this (at least 1); earlier when the job's own timeout comes first |
 | `buildctl-args` | | More `buildctl build` arguments, one per line |
 | `output-prefix` | | Prefix of the names later jobs get (`API_` gives `API_IMAGE`, `API_IMAGE_DIGEST`, `API_IMAGE_REF`); one per component job of a pipeline |
-| `buildkit-image` | `moby/buildkit:v0.34.2` by digest | Image with buildctl for the job; keep it at the daemons' BuildKit release |
+| `buildkit-image` | `moby/buildkit:v0.35.1` by digest | Image with buildctl for the job; keep it at the daemons' BuildKit release |
 
 Values may use CI/CD variables (`$CI_COMMIT_REF_SLUG`); write `$$` for a
 literal `$`.

@@ -271,7 +271,7 @@ Either way:
 
    ```sh
    helm upgrade --install ci-accelerator-runner gitlab-runner \
-     --repo https://charts.gitlab.io --version 0.94.1 \
+     --repo https://charts.gitlab.io --version 0.94.5 \
      -n gitlab-runner --create-namespace -f values.yaml
    ```
 
@@ -290,7 +290,7 @@ Either way:
    `image`, polling and resource settings can stay. Then upgrade the
    release with `-f mine.yaml`, its own name, namespace and chart
    version (0.93.0 or newer with the runner image 19.4.1 or newer; the
-   box and the fragment run chart 0.94.1 with 19.5.1).
+   box and the fragment run chart 0.94.5 with 19.5.5).
 4. **RBAC across namespaces.** The runner's ServiceAccount needs the
    fragment's Role in the jobs namespace. The fragment's `rbac.create:
    true` makes it there; with `rbac.create: false` in your release,
@@ -306,7 +306,7 @@ Either way:
 
    ```yaml
    check-daemons:
-     image: moby/buildkit:v0.34.2
+     image: moby/buildkit:v0.35.1
      tags: [ci-accelerator]
      script:
        - buildctl --addr "$BUILDKIT_REMOTE_ADDR" --tlsdir "$BUILDKIT_TLS_DIR" debug workers -v

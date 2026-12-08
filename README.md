@@ -71,7 +71,7 @@ Numbers from the production setup this project is derived from:
 ```
 
 - **BuildKit daemons** on your build nodes (`charts/buildkit`, BuildKit
-  v0.34.2, pinned by digest), each with a disk probe for the console.
+  v0.35.1, pinned by digest), each with a disk probe for the console.
 - **The control plane** (`charts/control-plane`, image
   `ghcr.io/hoobiboobi/ci-accelerator`): the build router on every build
   node, the controller (one pod, its own store) and the web (the console).
