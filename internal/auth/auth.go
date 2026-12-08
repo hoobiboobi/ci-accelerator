@@ -700,6 +700,13 @@ func (v *Viewer) Renew(ctx context.Context, refused string) (string, error) {
 }
 
 // Usable says whether the viewer can give a token: a viewer another
+// IssuedBy is the GitLab that issued the viewer's token: the only one it
+// is sent to.
+func (v *Viewer) IssuedBy() string { return v.Instance }
+
+// A viewer's token is sent only to the GitLab that issued it.
+var _ gitlab.Issued = (*Viewer)(nil)
+
 // process sent (its fields only) cannot.
 func (v *Viewer) Usable() bool { return v != nil && v.a != nil }
 
