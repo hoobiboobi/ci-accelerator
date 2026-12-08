@@ -41,8 +41,10 @@ func (s *Store) Prune(ctx context.Context) (int64, error) {
 		"DELETE FROM compares WHERE at < ?",
 		"DELETE FROM dockerfiles WHERE last_seen < ? AND NOT EXISTS (SELECT 1 FROM builds WHERE dockerfile_id = dockerfiles.id)",
 		// A job by the earliest time known of it, else when the console
-		// first heard of it (a manual job never started has no other).
-		"DELETE FROM jobs WHERE COALESCE(started_at, queued_at, finished_at, seen_at) < ?",
+		// first heard of it (a manual job never started has no other);
+		// never while builds of it stay.
+		`DELETE FROM jobs WHERE COALESCE(started_at, queued_at, finished_at, seen_at) < ?
+			AND NOT EXISTS (SELECT 1 FROM builds b WHERE b.instance = jobs.instance AND b.job_id = jobs.job_id)`,
 		// A pipeline by its creation, else its jobs' start, else when the
 		// console first heard of it; never while builds of it stay.
 		`DELETE FROM pipelines WHERE COALESCE(created_at,

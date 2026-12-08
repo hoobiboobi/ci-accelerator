@@ -71,6 +71,11 @@ and two fixes in the console. It has no new features.
 
 - A Slack webhook address in a step's output kept its token on the
   console's pages: it is masked now, whatever its scheme.
+- A build whose job started more than `retention.days` before the build
+  ended lost its project at the next retention run (every hour, and at
+  each start of the controller): its job was deleted while the build
+  stayed, so its page said it was not compared and its comparisons were
+  refused. A job now stays as long as a build of it.
 
 ### Changed
 
