@@ -11,6 +11,10 @@ workflow copies them into the GitHub release.
 
 None.
 
+### Changed
+
+- The upgrade test starts from 0.6.1. Nothing changes for a user.
+
 ## 0.6.1 - 2026-12-08
 
 A security release of 0.6: newer BuildKit, gitlab-runner, Go and Helm,
