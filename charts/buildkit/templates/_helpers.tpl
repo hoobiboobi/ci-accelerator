@@ -401,7 +401,7 @@ v1.0.0-alpha.1: sha256:ddd38f801817d5b6498a936d41dc03142ecc23f162522ce216ce5a3ce
 {{- define "buildkit.diskProbeImage" -}}
 {{- $img := dig "image" dict (.Values.diskProbe | default dict) }}
 {{- $repo := default "ghcr.io/hoobiboobi/ci-accelerator" $img.repository }}
-{{- $tag := default "v0.3.3" $img.tag }}
+{{- $tag := default "v0.6.1" $img.tag }}
 {{- $digest := toString (default "" $img.digest) }}
 {{- /* A digest pinned for another release under the default tag would run
 that release as the probe's (the default tag moves when the probe changes). */}}
