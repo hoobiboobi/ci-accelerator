@@ -12,8 +12,8 @@ upgrades and removal. The install itself takes five minutes.
 The script installs the following; k3s, Helm, cert-manager and the chart
 are pinned and checked against their sha256 (the box's images come by
 tag, the daemons' by digest):
-- k3s v1.36.5+k3s1, with the machine as its only node and build node;
-- Helm v4.3.1 and cert-manager v1.21.3;
+- k3s v1.36.6+k3s1, with the machine as its only node and build node;
+- Helm v4.3.3 and cert-manager v1.21.3;
 - the box, with the build router and the console; its cache and its
   resources are set on the first install (step 3 says where they live).
 
@@ -83,9 +83,9 @@ then prints what it is going to install and asks `Go on? [y/N]`. Answer
 What follows, with the time each step takes on a small cloud VM:
 
 ```
-==> Installing k3s v1.36.5+k3s1          (about a minute)
+==> Installing k3s v1.36.6+k3s1          (about a minute)
 ==> Waiting for Kubernetes
-==> Installing Helm v4.3.1
+==> Installing Helm v4.3.3
 ==> Installing cert-manager v1.21.3      (half a minute)
 ==> Installing ci-accelerator 1.0.0-alpha.1      (one to three minutes: the images)
 
@@ -118,7 +118,7 @@ quarters of the memory at most), the cache path, the GitLab URL and
 
 **On this machine, `kubectl` is `sudo k3s kubectl`**, and Helm is the
 script's: `sudo KUBECONFIG=/etc/rancher/k3s/k3s.yaml
-/usr/local/lib/ci-accelerator/helm-v4.3.1/helm`. The install notes the
+/usr/local/lib/ci-accelerator/helm-v4.3.3/helm`. The install notes the
 script prints already use `sudo k3s kubectl`; notes you print yourself
 with `helm get notes` use bare `kubectl`: add the prefix.
 
@@ -237,7 +237,7 @@ For a team, use a cluster install behind HTTPS
    six characters the install notes printed after `redirect URI is` (or,
    once step 7 gave the console a token, after `redirect URI would be`)
    (print them again: `sudo KUBECONFIG=/etc/rancher/k3s/k3s.yaml
-   /usr/local/lib/ci-accelerator/helm-v4.3.1/helm get notes ci-accelerator
+   /usr/local/lib/ci-accelerator/helm-v4.3.3/helm get notes ci-accelerator
    -n ci-accelerator`; for `https://gitlab.com/` it is `993196`). Tick
    **Confidential**. Scopes: `openid` and `read_api`. Save. GitLab shows
    the **Application ID** and the **Secret** (`gloas-...`); copy both now.
@@ -280,7 +280,7 @@ the newest `helm-*` directory under `/usr/local/lib/ci-accelerator/` is
 the Helm to use):
 
 ```sh
-sudo KUBECONFIG=/etc/rancher/k3s/k3s.yaml /usr/local/lib/ci-accelerator/helm-v4.3.1/helm upgrade ci-accelerator \
+sudo KUBECONFIG=/etc/rancher/k3s/k3s.yaml /usr/local/lib/ci-accelerator/helm-v4.3.3/helm upgrade ci-accelerator \
   oci://ghcr.io/hoobiboobi/charts/ci-accelerator --version 1.0.0-alpha.1 \
   -n ci-accelerator -f /var/lib/ci-accelerator/values.yaml --wait --timeout 15m
 ```

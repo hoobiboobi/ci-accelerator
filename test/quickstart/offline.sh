@@ -31,7 +31,7 @@ stub() { printf '#!/bin/sh\n%s\n' "$2" >"$1" && chmod +x "$1"; }
 stub /stub/systemctl 'exit 3'
 stub /stub/sha256sum 'cat >/dev/null; exit 0'
 stub /stub/k3s 'echo "$*" >>/tmp/k3s-calls
-[ "$1" != --version ] || { echo "k3s version v1.36.5+k3s1 (stub)"; exit 0; }
+[ "$1" != --version ] || { echo "k3s version v1.36.6+k3s1 (stub)"; exit 0; }
 [ "$1" = kubectl ] && shift
 [ "$1 $2" != "get nodes" ] || echo node/stub
 case "$*" in *"get secret gitlab-api-token"*) [ -e /tmp/secret-left ] ;; *) exit 0 ;; esac'
@@ -123,7 +123,7 @@ qs
 rm -f /tmp/k3s-calls /tmp/helm-calls
 qs
 check "a second run says k3s stays as installed" \
-  eval '[ "$rc" = 0 ] && grep -q "k3s: kept as installed (v1.36.5+k3s1)" /tmp/out && ! grep -q "^  - k3s v" /tmp/out'
+  eval '[ "$rc" = 0 ] && grep -q "k3s: kept as installed (v1.36.6+k3s1)" /tmp/out && ! grep -q "^  - k3s v" /tmp/out'
 rm -f /tmp/helm-calls && touch /tmp/has-api-token
 qs
 check "a GitLab token the running release uses stays in use" \
