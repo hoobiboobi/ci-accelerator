@@ -42,14 +42,14 @@ RELEASES=https://github.com/hoobiboobi/ci-accelerator/releases/download
 
 # Pinned components (bump together with their checksums).
 # renovate: datasource=custom.k3s depName=k3s versioning=semver-coerced
-K3S_VERSION=v1.36.5+k3s1
-K3S_SHA256_amd64=d73847bcd3c5fccef0115b372e2f9a91f3032dc84bbf71518a4617565294d313
-K3S_SHA256_arm64=135e34cb9e8a1cfae3cb55577789e93501efe7edc080a8b2630458a85b07721e
+K3S_VERSION=v1.36.6+k3s1
+K3S_SHA256_amd64=66ceb8e67edfa547195135d74783bfadc2ecc04a91059e90ae5f70a3dbc98c15
+K3S_SHA256_arm64=49dcecdb4f64f5e92bdc52d204d407fb39729e492f09074488125ee58b6f2895
 K3S_INSTALL_SHA256=46177d4c99440b4c0311b67233823a8e8a2fc09693f6c89af1a7161e152fbfad
 # renovate: datasource=github-releases depName=helm/helm
-HELM_VERSION=v4.3.1
-HELM_SHA256_amd64=0403a88ae20913d11b10a2467b50087721fea7581736da6b9d3992f5357fe54b
-HELM_SHA256_arm64=8cf8f66ecbc252ac8f7f06cca68aba88508ddfde3a6a34feb1678ad1694b4f88
+HELM_VERSION=v4.3.3
+HELM_SHA256_amd64=6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656
+HELM_SHA256_arm64=4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637
 # renovate: datasource=docker depName=quay.io/jetstack/charts/cert-manager
 CERT_MANAGER_VERSION=v1.21.3
 CERT_MANAGER_SHA256=9ec67938b2981d8b333af61b3fcf53e26b4f6f5deb7ccda3de4ea116bb373a17
