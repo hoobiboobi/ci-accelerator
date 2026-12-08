@@ -2,7 +2,7 @@
 # the daemons' disk probe. Build from the repository root:
 #   docker buildx build -f cmd/ci-accelerator/Dockerfile .
 # Pure Go (no cgo): one static binary on a distroless base, non-root.
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.4-trixie@sha256:b54b2639de8c1bfe538ec5ffc45f29b1932235ac5f6d63c059853646677112d9 AS build
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.5-trixie@sha256:37686fa81fa4501a1e0256f921bdf0a0bb0a6792a177a3f48800dad698666a3c AS build
 ARG TARGETOS TARGETARCH
 # The version the binary reports: the image tag (v<appVersion> for a
 # release) and the commit it was built from.
@@ -27,7 +27,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
         [ -n "$(ls "/out/licenses/$path")" ] || { echo "no licence file in $path ($dir)" >&2; exit 1; }; \
     done
 
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:25ac8f0c3b2334a9eb05452266bd4697864a8c8ef0ef71e5e6480d7f92868329
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 COPY --from=build /out/ci-accelerator /ci-accelerator
 COPY --from=build /out/licenses /licenses
 USER 65532:65532
