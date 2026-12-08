@@ -3,7 +3,7 @@
 # and vet next to the image. Their first steps are the image's own
 # (cmd/ci-accelerator/Dockerfile, the same lines): jobs running at once
 # share them on the daemon, and the Go caches live in cache mounts.
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.4-trixie@sha256:b54b2639de8c1bfe538ec5ffc45f29b1932235ac5f6d63c059853646677112d9 AS src
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.5-trixie@sha256:37686fa81fa4501a1e0256f921bdf0a0bb0a6792a177a3f48800dad698666a3c AS src
 ARG TARGETOS TARGETARCH
 ARG VERSION=dev COMMIT=
 WORKDIR /src
