@@ -118,11 +118,12 @@ buildkit:
 gitlab-runner:
   enabled: true
   # 19.4.0 lists pod events on every poll and overloaded API servers
-  # (fixed from 19.4.1); 19.5.1, the chart's default, has the fix and is
-  # built on Go 1.26.10.
+  # (fixed from 19.4.1); 19.5.5, the chart's default, has the fix and the
+  # security fixes of 2026-12-02 (cache archive paths kept in the cache
+  # directory).
   image:
     # renovate: datasource=docker depName=registry.gitlab.com/gitlab-org/gitlab-runner
-    tag: alpine-v19.5.1
+    tag: alpine-v19.5.5
   # -- Required: your GitLab, e.g. https://gitlab.example.com/
   gitlabUrl: ""
   runners:

@@ -16,7 +16,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 ref=${1:?usage: $0 <image:tag> push|check}
 mode=${2:?usage: $0 <image:tag> push|check}
-BUILDKIT_IMAGE=moby/buildkit:v0.34.2@sha256:c5f8862f52499773af85bc07695b2379ef08e8002352b0df2c4864c91d78dabe
+BUILDKIT_IMAGE=moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
 # The SBOM generator BuildKit runs for the image's SPDX attestation (next
 # to the provenance), pinned like every other image.
 # renovate: datasource=docker depName=docker/buildkit-syft-scanner

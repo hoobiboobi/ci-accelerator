@@ -8,7 +8,7 @@ and makes the job pods thin clients. It is the same runner configuration
 the box gives its own runner (`make validate` checks that both stay
 identical).
 
-Tested with chart 0.93.0 and gitlab-runner 19.4.2: `make validate` renders
+Tested with chart 0.94.5 and gitlab-runner 19.5.5: `make validate` renders
 the chart with the fragment, and `make e2e` (scenario `runner`) runs the real
 runner end to end. See "What the e2e proves" below.
 
@@ -107,7 +107,7 @@ that for you.
 
    ```sh
    helm upgrade --install gitlab-runner gitlab-runner \
-     --repo https://charts.gitlab.io --version 0.93.0 \
+     --repo https://charts.gitlab.io --version 0.94.5 \
      -n ci-accelerator -f integrations/gitlab-runner/values.yaml
    ```
 
@@ -199,10 +199,11 @@ successfully`.
 - **Set the architecture.** Without `kubernetes.io/arch` in the node selector
   the Kubernetes executor assumes amd64 for its helper image. On arm64 build
   nodes jobs then fail to pull it.
-- **Use 19.4.2.** 19.4.0 lists pod events on every poll and overloaded API
-  servers; 19.4.1 fixed that, and 19.4.2 is the same line rebuilt with Go
-  1.26.10 for its security fixes. The fragment pins the 19.4.2 image; chart
-  0.93.0 alone would run 19.4.0.
+- **Use 19.5.5, or at least 19.4.1.** 19.4.0 lists pod events on every
+  poll and overloaded API servers; 19.4.1 fixed that. 19.5.5 (chart
+  0.94.5) carries GitLab's security fixes of 2026-12-02, among them cache
+  archive paths kept inside the cache directory. The fragment pins the
+  19.5.5 image, the same the box runs.
 - **Kubernetes versions.** GitLab publishes no support matrix. The charts
   need Kubernetes 1.34 or newer; our checks run on 1.34 and 1.37.
 
