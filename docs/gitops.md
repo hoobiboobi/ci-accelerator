@@ -183,7 +183,7 @@ spec:
       config:
         gc: { maxUsedSpace: "2TB", reservedSpace: "100GB", minFreeSpace: "400GB" }
       diskProbe:
-        image: { digest: "sha256:..." }      # ci-accelerator:v0.3.3 (the probe image, unchanged since), from the release notes
+        image: { digest: "sha256:..." }      # ci-accelerator:v0.6.1 (the probe image), from the release notes
     control-plane:
       image: { digest: "sha256:..." }        # ci-accelerator:v0.6.0, from the release notes
       gitlab:

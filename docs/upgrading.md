@@ -93,7 +93,7 @@ machine means [quickstart.sh](#one-machine-installs-quickstartsh); a
 
    Add `--set buildkit.diskProbe.image.digest=sha256:...` only when the
    paragraph names another probe digest than the one you have (the probe
-   is `v0.3.3` since 0.3.3). A kept digest of the release before is
+   is `v0.6.1` since 0.6.1). A kept digest of the release before is
    refused with `image.digest ... is the digest of the v0.5.2 image, but
    this chart runs v0.6.0`: the message names the right one. The daemons'
    BuildKit image is pinned by the chart itself.
