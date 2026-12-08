@@ -22,8 +22,8 @@ hardware you already run.
 > **Status:** v1.0.0-alpha.1 is an alpha pre-release: signed charts and the
 > ci-accelerator image on ghcr.io, installed as in the
 > [Quickstart](#quickstart) below. It brings the fleet hub (experimental)
-> and the fixes of a full audit. v0.6.0 stays the latest stable release
-> (install it with `--version 0.6.0`); its documentation is at
+> and the fixes of a full audit. v0.6.1 is the latest stable release
+> (install it with `--version 0.6.1`); its documentation is at
 > [ci-accelerator.io](https://ci-accelerator.io/docs/).
 
 ## Why

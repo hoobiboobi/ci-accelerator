@@ -60,7 +60,9 @@ machine means [quickstart.sh](#one-machine-installs-quickstartsh); a
    tested here). For 0.6.0 to 1.0.0-alpha.1: the controller, the web,
    the routers and the runner pod restart once (the runner pod for its
    new seccomp profile); the daemons, their disk probe, the store and
-   the cache stay.
+   the cache stay. From 0.6.1 on, this line runs BuildKit v0.35.1 and
+   the disk probe of 0.6.1 as well: an upgrade from 0.6.0 restarts the
+   daemons once, one from 0.6.1 does not.
 4. **Keep `gitlabUrl` as it is spelled.** The console identifies a
    GitLab by the exact text of `gitlabUrl` (the runners derive the same
    identifier). Changing its spelling, even adding a trailing slash or
