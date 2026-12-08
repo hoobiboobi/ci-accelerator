@@ -9,7 +9,21 @@ workflow copies them into the GitHub release.
 
 ### Upgrade notes
 
-None.
+- The daemons restart once (BuildKit v0.35.1 and the disk probe's image,
+  now `ci-accelerator:v0.6.1`), as in 0.6.1. A pinned v0.3.3 probe digest
+  is refused with a message that names the new one.
+- Pipelines that include the CI component with `integrity:` need the new
+  value from the release notes (its default BuildKit client image moved).
+
+### Security
+
+- The security updates of 0.6.1 come to this line: BuildKit v0.35.1 (the
+  v0.34.2 image's git and openssh advisories), gitlab-runner 19.5.5
+  (chart 0.94.5), Go 1.27.5, containerd 2.3.7, OpenTelemetry 1.47.0, a
+  fresh distroless base, the disk probe on the v0.6.1 image, Helm 4.3.3
+  and 3.22.2, Node 24.22.3, k3s v1.36.6+k3s1; the third-party scan's
+  grants rebuilt until 2027-01-12. An upgrade from 0.6.1 keeps BuildKit
+  v0.35.1.
 
 ## 1.0.0-alpha.1 - 2026-11-17
 
