@@ -134,7 +134,7 @@ control-plane:
 buildkit:
   diskProbe:
     image:
-      digest: "sha256:8103f17d6512ed305f445fc436dfe19cf9669d57745ae95f2cc98756f39b1204"   # ci-accelerator:v0.3.3, the probe
+      digest: "sha256:<from the release notes>"   # ci-accelerator:v0.6.1, the probe
 ```
 
 Check: the pods run by digest.
@@ -290,7 +290,7 @@ buildkit:
     limits: {memory: 128Gi}
   diskProbe:
     image:
-      digest: "sha256:8103f17d6512ed305f445fc436dfe19cf9669d57745ae95f2cc98756f39b1204"   # ci-accelerator:v0.3.3
+      digest: "sha256:<from the release notes>"   # ci-accelerator:v0.6.1, the probe
   otel:
     metricsEndpoint: http://otel-collector.observability.svc:4318/v1/metrics
     tracesEndpoint: http://otel-collector.observability.svc:4318/v1/traces

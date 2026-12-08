@@ -472,7 +472,7 @@ diskProbe:
   image:
     # -- The ci-accelerator image: mirror it together with the control plane's.
     repository: ghcr.io/hoobiboobi/ci-accelerator
-    # -- Default: v0.3.3, the release that last changed the probe program or
+    # -- Default: v0.6.1, the release that last changed the probe program or
     # its image; pinned, so a chart release alone does not restart every daemon.
     tag: ""
     # -- When set, the image is pulled by digest (tag is kept for readability;
