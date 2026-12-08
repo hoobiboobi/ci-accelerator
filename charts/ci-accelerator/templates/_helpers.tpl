@@ -277,7 +277,7 @@ at the tag v<chart version>): its integrity is the sha256 of that file, kept
 equal to it by the component's tests and the release check.
 */}}
 {{- define "ci-accelerator.componentIntegrity" -}}
-sha256-Hp1o0lc/x3VdadiYVMbcFywe2DL8YkGSGr2K/KpQ8w8=
+sha256-pVRD1CAZw+EG28dQkf8LpdF9Qrwuo5rctM0bebbHIFk=
 {{- end }}
 
 {{/*

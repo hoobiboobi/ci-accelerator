@@ -1,9 +1,9 @@
 # Values fragment for the official gitlab-runner Helm chart that sends CI jobs
-# to the buildkit daemons of this project. Tested with chart 0.93.0 and
-# runner 19.4.2 (see README.md next to this file).
+# to the buildkit daemons of this project. Tested with chart 0.94.5 and
+# runner 19.5.5 (see README.md next to this file).
 #
 #   helm upgrade --install gitlab-runner gitlab-runner \
-#     --repo https://charts.gitlab.io --version 0.93.0 \
+#     --repo https://charts.gitlab.io --version 0.94.5 \
 #     -n ci-accelerator -f integrations/gitlab-runner/values.yaml -f my-values.yaml
 #
 # Replace the names marked ADJUST if your buildkit release is not
@@ -11,11 +11,12 @@
 # "ci-accelerator-jobs". runners.config is one TOML string: Helm does not
 # merge it with yours, so keep every line below if you write your own.
 
-# 19.4.0 lists pod events on every poll and overloaded API servers; 19.4.1
-# fixes that, and 19.4.2 is the same runner rebuilt on Go 1.26.10. The chart
-# 0.93.0 default would be 19.4.0.
+# 19.4.0 lists pod events on every poll and overloaded API servers (fixed
+# from 19.4.1); 19.5.5 carries the security fixes of 2026-12-02 (cache
+# archive paths kept in the cache directory). The image is pinned so that
+# it does not depend on the chart's default.
 image:
-  tag: alpine-v19.4.2
+  tag: alpine-v19.5.5
 
 # ADJUST: your GitLab.
 gitlabUrl: https://gitlab.example.com/

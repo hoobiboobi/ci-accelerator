@@ -193,7 +193,7 @@ in the `moby/buildkit` image:
 
 ```yaml
 build:
-  image: { name: "moby/buildkit:v0.34.2", entrypoint: [""] }
+  image: { name: "moby/buildkit:v0.35.1", entrypoint: [""] }
   tags: [ci-accelerator]
   script:
     - export DOCKER_CONFIG=$(mktemp -d); unset DOCKER_AUTH_CONFIG

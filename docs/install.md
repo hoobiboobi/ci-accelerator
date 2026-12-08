@@ -366,7 +366,7 @@ drawn. A GitLab token or sign-in adds them
 
 - **BuildKit daemons:** a DaemonSet on the nodes labelled
   `ci-accelerator.io/node-role=build` (`charts/buildkit`, BuildKit
-  v0.34.2, pinned by digest), each with a small disk probe next to it
+  v0.35.1, pinned by digest), each with a small disk probe next to it
   that reports the cache disk's size and free space, and the node's and
   the daemon's CPU and memory, for the console.
 - **The control plane** (`charts/control-plane`): one image,
