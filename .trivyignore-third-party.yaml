@@ -1,133 +1,97 @@
 # Findings in the third-party images the charts run by default (the
 # daemons' moby/buildkit, the box's gitlab-runner), accepted for a while:
-# there was no release with the fix to move to when they were listed
-# (BuildKit v0.34.2 was its latest; its CNI plugins are built with Go
-# 1.25.7, unused by the daemons' host network mode), or the release that
-# has it waits for the two-week rule (Renovate opens it). Not analysed for
-# reachability. Each entry expires: the weekly scan (make third-party-scan)
-# fails on it again, and it is looked at again then. Listed 2026-11-01 with
-# trivy 0.75.0; BuildKit v0.34.2 and libexpat added 2026-11-03, openssh,
-# libexpat and x/net 2026-11-09. BuildKit v0.35.0 came out on 2026-11-11
-# (two weeks old on 2026-11-25), not yet scanned: which of these it fixes
-# is decided with it, before the entries expire, not by extending them.
+# there was no release with the fix to move to when they were listed, or
+# the release that has it waits for the two-week rule (Renovate opens it).
+# Not analysed for reachability. Each entry expires: the weekly scan (make
+# third-party-scan) fails on it again, and it is looked at again then.
+# Rebuilt 2026-12-08 with trivy 0.75.0 for BuildKit v0.35.1 (its latest;
+# v0.35.1 dropped the git, openssh and libexpat findings of v0.34.2) and
+# gitlab-runner alpine-v19.5.5 (no finding).
 vulnerabilities:
-  - id: CVE-2026-111943
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
   - id: CVE-2026-17106
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-27145
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-32280
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-32281
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-32283
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-33811
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-33814
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-33818
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-39820
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-39821
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-39822
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-39836
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-42499
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-42504
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-56853
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-56858
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-56859
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-56860
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-56862
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-78667
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-97031
-    statement: "moby/buildkit v0.34.2 (buildkitd, its CNI plugins): no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-116587
-    statement: "gitlab-runner alpine-v19.5.1: no runner release with the fix yet"
-    expired_at: 2026-12-01
-  - id: CVE-2026-56851
-    statement: "gitlab-runner alpine-v19.5.1: no runner release with the fix yet"
-    expired_at: 2026-12-01
-  - id: CVE-2026-56852
-    statement: "gitlab-runner alpine-v19.5.1: no runner release with the fix yet"
-    expired_at: 2026-12-01
-  - id: CVE-2026-56854
-    statement: "gitlab-runner alpine-v19.5.1: no runner release with the fix yet"
-    expired_at: 2026-12-01
-  - id: CVE-2026-84304
-    statement: "gitlab-runner alpine-v19.5.1: no runner release with the fix yet"
-    expired_at: 2026-12-01
-  - id: CVE-2026-84445
-    statement: "gitlab-runner alpine-v19.5.1: no runner release with the fix yet"
-    expired_at: 2026-12-01
-  - id: GHSA-hrxh-6v49-42gf
-    statement: "gitlab-runner alpine-v19.5.1: no runner release with the fix yet"
-    expired_at: 2026-12-01
-  - id: CVE-2026-111497
-    statement: "moby/buildkit v0.34.2 and gitlab-runner alpine-v19.5.1: no release of either with the fix yet"
-    expired_at: 2026-12-01
-  - id: CVE-2026-46600
-    statement: "moby/buildkit v0.34.2 and gitlab-runner alpine-v19.5.1: no release of either with the fix yet"
-    expired_at: 2026-12-01
-  - id: CVE-2026-78669
-    statement: "moby/buildkit v0.34.2 and gitlab-runner alpine-v19.5.1: no release of either with the fix yet"
-    expired_at: 2026-12-01
-  - id: CVE-2026-92392
-    statement: "moby/buildkit v0.34.2 and gitlab-runner alpine-v19.5.1: no release of either with the fix yet"
-    expired_at: 2026-12-01
+    statement: "moby/buildkit v0.35.1, buildkitd's github.com/moby/go-archive 0.2.0: no BuildKit release with the fix"
+    expired_at: 2027-01-12
   - id: CVE-2026-25679
-    statement: "moby/buildkit v0.34.2: its CNI plugins (unused in host network mode) are built with Go 1.25.7; no BuildKit release with the fix"
-    expired_at: 2026-12-01
-  - id: CVE-2026-117610
-    statement: "gitlab-runner alpine-v19.5.1 (libexpat): no runner release with the fix yet"
-    expired_at: 2026-12-01
-  - id: CVE-2026-118370
-    statement: "gitlab-runner alpine-v19.5.1 (libexpat): no runner release with the fix yet"
-    expired_at: 2026-12-01
-  - id: CVE-2026-113351
-    statement: "gitlab-runner alpine-v19.5.1 (libexpat): no runner release with the fix yet (alpine-v19.5.3 has it too)"
-    expired_at: 2026-12-01
-  - id: CVE-2026-115506
-    statement: "gitlab-runner alpine-v19.5.1 (libexpat): no runner release with the fix yet (alpine-v19.5.3 has it too)"
-    expired_at: 2026-12-01
-  - id: CVE-2026-123158
-    statement: "moby/buildkit v0.34.2 and gitlab-runner alpine-v19.5.1 (openssh): no release of either with the fix yet"
-    expired_at: 2026-12-01
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-27145
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-32280
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-32281
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-32283
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-33811
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-33814
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-33818
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-39820
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-39821
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode; its runc, built with golang.org/x/net 0.55.0: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-39822
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-39836
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-42499
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-42504
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-46600
+    statement: "moby/buildkit v0.35.1, its runc, built with golang.org/x/net 0.55.0: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-56853
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-56858
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-56859
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-56860
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-56862
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
   - id: CVE-2026-78661
-    statement: "moby/buildkit v0.34.2 and gitlab-runner alpine-v19.5.1 (golang.org/x/net/html): no release of either with the fix yet"
-    expired_at: 2026-12-01
+    statement: "moby/buildkit v0.35.1, its runc, built with golang.org/x/net 0.55.0: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-78667
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-78669
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode; its runc, built with golang.org/x/net 0.55.0: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-97031
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-107494
+    statement: "moby/buildkit v0.35.1, Alpine openssl (QUIC): no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-111943
+    statement: "moby/buildkit v0.35.1, its CNI plugins, built with Go 1.25.7 and unused in the daemons' host network mode: no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-124709
+    statement: "moby/buildkit v0.35.1, Alpine openssl (QUIC): no BuildKit release with the fix"
+    expired_at: 2027-01-12
+  - id: CVE-2026-140044
+    statement: "moby/buildkit v0.35.1, Alpine busybox (its HTTP daemon): no BuildKit release with the fix"
+    expired_at: 2027-01-12
