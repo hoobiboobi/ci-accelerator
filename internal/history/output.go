@@ -28,8 +28,9 @@ var secretPatterns = []*regexp.Regexp{
 	// GitHub tokens.
 	regexp.MustCompile(`gh[pousr]_[0-9A-Za-z]{36,}`),
 	regexp.MustCompile(`github_pat_[0-9A-Za-z_]{22,}`),
-	// Slack tokens.
+	// Slack tokens and webhook addresses (whatever the scheme, or none).
 	regexp.MustCompile(`xox[abposr]-[0-9A-Za-z\-]{10,}`),
+	regexp.MustCompile(`hooks\.slack\.com/services/[0-9A-Za-z/_\-]+`),
 	// Private keys, whole blocks.
 	regexp.MustCompile(`(?s)-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----.*?-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----`),
 }
