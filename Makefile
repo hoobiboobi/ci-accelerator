@@ -72,9 +72,9 @@ KIND_VERSION := v0.33.0
 KIND_SHA256_linux_amd64 := aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
 KIND_SHA256_linux_arm64 := 20022bee6cfcd5086cb7234d218e3454e6090022f2a8f55d1fa7fcf42c3867a2
 # renovate: datasource=github-tags depName=kubernetes/kubernetes
-KUBECTL_VERSION := v1.37.1
-KUBECTL_SHA256_linux_amd64 := 65691ff77eb6fa44c908b77a1082c9f092c3b9733b5cefabec0d1104890e21a8
-KUBECTL_SHA256_linux_arm64 := ff749f4b78d9c4f1ec87307df9b50119ed819e2094aa9810cb9acffc3286c8c7
+KUBECTL_VERSION := v1.37.3
+KUBECTL_SHA256_linux_amd64 := 9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c
+KUBECTL_SHA256_linux_arm64 := da160b41491cc5c5e575d78bb665810fb900f70fad666d834094b24ec56d304f
 # Vulnerability scanners: govulncheck (golang.org/x/vuln, installed with Go,
 # verified by the Go checksum database) for the Go code, trivy for
 # its image. Checksums from trivy's <version>_checksums.txt release asset.
