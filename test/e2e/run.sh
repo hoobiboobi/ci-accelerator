@@ -92,11 +92,11 @@ CERT_MANAGER_SHA256=9ec67938b2981d8b333af61b3fcf53e26b4f6f5deb7ccda3de4ea116bb37
 # OTLP backends for the otel scenario, from the VictoriaMetrics Helm repo.
 VICTORIA_REPO=https://victoriametrics.github.io/helm-charts/
 # renovate: datasource=helm depName=victoria-metrics-single registryUrl=https://victoriametrics.github.io/helm-charts/
-VM_CHART_VERSION=0.48.0
-VM_CHART_SHA256=51d26125182388a734f5d9dc65086811436a67d5aede08fde5f2a4247b532381
+VM_CHART_VERSION=0.52.0
+VM_CHART_SHA256=3df0319b3a9ad53b3eba8802b37eaf063f8350609519db1e87cf07cf9abc65d5
 # renovate: datasource=helm depName=victoria-traces-single registryUrl=https://victoriametrics.github.io/helm-charts/
-VT_CHART_VERSION=0.1.11
-VT_CHART_SHA256=59471db9c6e053fc740b1ad0eb6365dc872bba3f0c9e06f5780ddde9655c9e88
+VT_CHART_VERSION=0.1.13
+VT_CHART_SHA256=8259cbc1e2f106d309f848d65384860a8798fa22a2c26f48b44095a28aa0f3a5
 # The official gitlab-runner chart the integration fragment is written for.
 RUNNER_REPO=https://charts.gitlab.io
 # renovate: datasource=helm depName=gitlab-runner registryUrl=https://charts.gitlab.io

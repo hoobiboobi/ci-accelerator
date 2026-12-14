@@ -1,4 +1,4 @@
-# VictoriaMetrics single for the otel scenario (chart 0.48.0, checksum in
+# VictoriaMetrics single for the otel scenario (chart 0.52.0, checksum in
 # run.sh). The image is pinned to the v1.153.0 index digest on Docker Hub
 # (2026-10-18). Throwaway storage; runs on the control-plane node because
 # every kind worker is a tainted build node.
