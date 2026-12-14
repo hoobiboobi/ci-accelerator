@@ -1,4 +1,4 @@
-# VictoriaTraces for the otel scenario (chart 0.1.11, checksum in run.sh).
+# VictoriaTraces for the otel scenario (chart 0.1.13, checksum in run.sh).
 # The image is v0.12.0 (as in charts/ci-accelerator), pinned to its index
 # digest on Docker Hub (2026-10-18). Throwaway storage; runs on the control-plane node.
 server:
